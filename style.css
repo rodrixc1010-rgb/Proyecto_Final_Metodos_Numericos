@@ -1,0 +1,75 @@
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Contenedor principal de las pestañas con sombra suave */
+.tab-content {
+    background-color: #ffffff;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.nav-tabs {
+    border-bottom: 2px solid #dee2e6;
+}
+
+.nav-tabs .nav-link { 
+    color: #6c757d; 
+    font-weight: 500; 
+    border: none;
+    padding: 12px 20px;
+    transition: all 0.3s ease; 
+}
+
+.nav-tabs .nav-link:hover {
+    color: #0d6efd;
+    background-color: #e9ecef;
+    border-radius: 8px 8px 0 0;
+}
+
+.nav-tabs .nav-link.active { 
+    font-weight: bold; 
+    color: #0d6efd; 
+    background-color: #ffffff;
+    border-bottom: 3px solid #0d6efd; 
+}
+
+.chart-container { 
+    position: relative; 
+    height: 45vh; 
+    width: 100%; 
+    margin-top: 15px;
+    padding: 15px;
+    background-color: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.table-responsive {
+    max-height: 350px;
+    overflow-y: auto;
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    box-shadow: 0 2px 2px -1px rgba(0,0,0,0.4);
+}
+
+.btn-primary {
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 6px rgba(13, 110, 253, 0.2);
+    transition: all 0.2s ease-in-out;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(13, 110, 253, 0.3);
+}
