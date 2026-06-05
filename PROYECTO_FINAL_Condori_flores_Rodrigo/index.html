@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulación de Crisis - Métodos Numéricos</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light pb-5">
+
+<div class="container mt-4">
+    <h1 class="text-center text-primary mb-2">Simulación Matemática: Crisis de Abastecimiento</h1>
+    <p class="text-center lead mb-4">Proyecto Final de Métodos Numéricos - Escenarios en La Paz y El Alto</p>
+
+    <ul class="nav nav-tabs" id="myTab" role="tablist">
+        <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#inicio" type="button">Inicio</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#mod1" type="button">Sistemas Lineales</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#mod2" type="button">Ecuaciones Diferenciales</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#mod3" type="button">Interpolación</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#mod4" type="button">Integración</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#mod5" type="button">Raíces</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#conclusiones" type="button">Conclusiones</button></li>
+    </ul>
+
+    <div class="tab-content bg-white p-4 border border-top-0 rounded-bottom shadow-sm">
+        
+        <div class="tab-pane fade show active" id="inicio">
+            <h2 class="text-primary mt-2">Presentación del Problema</h2>
+            <p><strong>Contexto general:</strong> Los recientes conflictos sociales y bloqueos en las carreteras que conectan La Paz y El Alto han generado una crisis de abastecimiento sin precedentes. La falta de acceso a carburantes y alimentos ha disparado la especulación y el pánico en la población.</p>
+            <p><strong>Objetivo de la simulación:</strong> Aplicar 5 métodos numéricos para modelar matemáticamente los efectos de esta crisis. Buscamos optimizar la logística de distribución, predecir el colapso de reservas, estimar el alza de precios y calcular el impacto directo en la economía familiar.</p>
+            <div class="alert alert-warning mt-4">
+                <strong>Instrucciones:</strong> Navega por las pestañas superiores para explorar cada módulo interactivo. Puedes cambiar los valores en los formularios para ver cómo reaccionan los modelos matemáticos en tiempo real.
+            </div>
+        </div>
+
+        <div class="tab-pane fade" id="mod1">
+            <h3 class="text-primary mt-2">Escenario A: Optimización de red de transporte</h3>
+            <p><strong>Contexto:</strong> Simulamos la cantidad de combustible a enviar sujeto a peajes y bloqueos.</p>
+            <div class="alert alert-secondary"><strong>Algoritmo (Gauss-Seidel):</strong> Método iterativo que resuelve sistemas de ecuaciones actualizando cada variable inmediatamente.</div>
+            
+            <div class="row mb-3">
+                <div class="col-md-4"><label>Demanda Norte:</label><input type="number" id="dN" class="form-control" value="150"></div>
+                <div class="col-md-4"><label>Demanda Centro:</label><input type="number" id="dC" class="form-control" value="180"></div>
+                <div class="col-md-4"><label>Demanda Sur:</label><input type="number" id="dS" class="form-control" value="200"></div>
+            </div>
+            <button class="btn btn-primary w-100 mb-4" onclick="ejecutarGauss()">Ejecutar Simulación</button>
+
+            <div class="row">
+                <div class="col-md-5">
+                    <div class="table-responsive">
+                        <table class="table table-sm table-striped">
+                            <thead class="table-dark"><tr><th>Iter</th><th>Norte</th><th>Centro</th><th>Sur</th></tr></thead>
+                            <tbody id="tablaMod1"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="col-md-7"><div class="chart-container"><canvas id="graficoMod1"></canvas></div></div>
+            </div>
+            <div class="alert alert-info mt-3"><strong>Interpretación:</strong> El algoritmo convergió rápidamente demostrando alta estabilidad en la logística.</div>
+        </div>
+
+        <div class="tab-pane fade" id="mod2">
+            <h3 class="text-primary mt-2">Escenario B: Vaciado crítico de reservas</h3>
+            <p><strong>Contexto:</strong> Simulamos la caída de reservas de diésel por pánico en Senkata.</p>
+            <div class="alert alert-secondary"><strong>Algoritmo (Método de Euler):</strong> Resuelve EDOs aproximando la curva paso a paso mediante la recta tangente.</div>
+            
+            <div class="row mb-3">
+                <div class="col-md-6"><label>Reserva Inicial (Miles L):</label><input type="number" id="reservaIni" class="form-control" value="500"></div>
+                <div class="col-md-6"><label>Días a simular:</label><input type="number" id="diasEdo" class="form-control" value="7"></div>
+            </div>
+            <button class="btn btn-primary w-100 mb-4" onclick="ejecutarEuler()">Ejecutar Simulación</button>
+
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="table-responsive">
+                        <table class="table table-sm table-striped">
+                            <thead class="table-dark"><tr><th>Día (t)</th><th>Reserva R(t)</th></tr></thead>
+                            <tbody id="tablaMod2"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="col-md-8"><div class="chart-container"><canvas id="graficoMod2"></canvas></div></div>
+            </div>
+            <div class="alert alert-info mt-3"><strong>Interpretación:</strong> La reserva llega a nivel crítico entre el Día 4 y 5.</div>
+        </div>
+
+        <div class="tab-pane fade" id="mod3">
+            <h3 class="text-primary mt-2">Escenario C: Curva de precios</h3>
+            <p><strong>Contexto:</strong> Reconstruimos la curva de precios de alimentos usando datos sueltos de los mercados.</p>
+            <div class="alert alert-secondary"><strong>Algoritmo (Lagrange):</strong> Construye un polinomio único que pasa por todos los puntos conocidos.</div>
+            
+            <div class="row mb-3">
+                <div class="col-md-12"><label>Día a estimar (Ej. 12):</label><input type="number" id="diaInter" class="form-control" value="12"></div>
+            </div>
+            <button class="btn btn-primary w-100 mb-4" onclick="ejecutarLagrange()">Estimar Precio</button>
+
+            <div class="row">
+                <div class="col-md-12"><div class="chart-container"><canvas id="graficoMod3"></canvas></div></div>
+            </div>
+            <h4 class="text-center mt-3 text-danger">Precio Estimado para el Día <span id="resDia">--</span>: <span id="resPrecio">--</span> Bs</h4>
+            <div class="alert alert-info mt-3"><strong>Interpretación:</strong> La especulación disparó los precios casi al triple.</div>
+        </div>
+
+        <div class="tab-pane fade" id="mod4">
+            <h3 class="text-primary mt-2">Escenario D: Pérdida de poder adquisitivo</h3>
+            <p><strong>Contexto:</strong> Calculamos el gasto total acumulado calculando el área bajo la curva de inflación mensual usando 3 métodos numéricos.</p>
+            <div class="alert alert-secondary"><strong>Algoritmos:</strong> Comparamos la Regla del Trapecio (lineal), Simpson 1/3 (cuadrática) y Simpson 3/8 (cúbica) para encontrar el área con mayor precisión.</div>
+            
+            <button class="btn btn-primary w-100 mb-4" onclick="ejecutarIntegracion()">Calcular Gasto Mensual (3 Métodos)</button>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="table-responsive mb-3">
+                        <table class="table table-sm table-striped">
+                            <thead class="table-dark"><tr><th>Método Numérico</th><th>Gasto Calculado (Bs)</th></tr></thead>
+                            <tbody id="tablaMod4">
+                                </tbody>
+                        </table>
+                    </div>
+                    <div class="d-flex justify-content-center flex-column text-center">
+                        <h4 class="text-danger">Gasto en Crisis (Simp 1/3): <span id="gastoCrisis">--</span> Bs</h4>
+                        <h4 class="text-success">Gasto Normal: 240.00 Bs</h4>
+                        <h4 class="text-warning bg-dark p-2 mt-2 rounded">Pérdida (Sobreprecio): <span id="perdida">--</span> Bs</h4>
+                    </div>
+                </div>
+                <div class="col-md-6"><div class="chart-container"><canvas id="graficoMod4"></canvas></div></div>
+            </div>
+        </div>
+
+        <div class="tab-pane fade" id="mod5">
+            <h3 class="text-primary mt-2">Escenario E: Quiebre de ahorros familiares</h3>
+            <p><strong>Contexto:</strong> Buscamos el día exacto en que los ahorros de emergencia de una familia llegan a cero.</p>
+            <div class="alert alert-secondary"><strong>Algoritmo (Newton-Raphson):</strong> Encuentra raíces de una función usando derivadas con una convergencia muy rápida.</div>
+            
+            <div class="row mb-3">
+                <div class="col-md-12"><label>Día Inicial de Búsqueda:</label><input type="number" id="inicioNewton" class="form-control" value="10"></div>
+            </div>
+            <button class="btn btn-primary w-100 mb-4" onclick="ejecutarNewton()">Buscar Punto de Quiebre</button>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="table-responsive">
+                        <table class="table table-sm table-striped">
+                            <thead class="table-dark"><tr><th>Iter</th><th>Día (x)</th><th>Saldo f(x)</th></tr></thead>
+                            <tbody id="tablaMod5"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="col-md-6"><div class="chart-container"><canvas id="graficoMod5"></canvas></div></div>
+            </div>
+            <div class="alert alert-info mt-3"><strong>Interpretación:</strong> La familia se quedará sin ahorros exactamente en el Día 12.36.</div>
+        </div>
+
+        <div class="tab-pane fade" id="conclusiones">
+            <h2 class="text-primary mt-2">Conclusiones del Proyecto</h2>
+            <div class="card shadow-sm border-0 mt-3">
+                <div class="card-body">
+                    <ul class="fs-5" style="line-height: 1.8;">
+                        <li class="mb-3"><strong>¿Qué se aprendió?</strong> Se demostró que las matemáticas no son abstractas; los métodos numéricos permiten predecir colapsos logísticos y económicos en escenarios de crisis social real, otorgando herramientas precisas para la toma de decisiones.</li>
+                        <li class="mb-3"><strong>¿Qué método fue más útil?</strong> El método de <strong>Newton-Raphson</strong> destacó por su extrema velocidad y precisión para encontrar puntos críticos de quiebre financiero, mientras que <strong>Gauss-Seidel</strong> probó ser vital para resolver cuellos de botella logísticos.</li>
+                        <li class="mb-3"><strong>¿Qué limitaciones tuvo el modelo?</strong> La simulación asume condiciones ideales continuas (como un crecimiento de consumo constante). En la realidad, el comportamiento social es errático y las curvas pueden sufrir quiebres bruscos imposibles de modelar con polinomios simples.</li>
+                        <li><strong>¿Qué mejoras se podrían implementar?</strong> Para futuras iteraciones, se podría conectar la plataforma a una base de datos en tiempo real (APIs de mercados locales) y utilizar <em>Splines Cúbicos</em> en lugar de Lagrange para evitar oscilaciones irreales en tramos de datos muy dispersos.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
